@@ -1,6 +1,8 @@
 extends CharacterBody2D
 
-var speed = 300.0
+var speed:int
+const MAX_SPEED:int = 500.0
+
 var jump_velocity = -800.0
 
 # coyote time allows players to jump for a set time after leaving ground
@@ -23,8 +25,10 @@ func _physics_process(delta):
 	# horizontal movement
 	var direction = Input.get_axis("left_a", "right_d")
 	if direction:
+		speed = move_toward(speed, MAX_SPEED, 100)
 		velocity.x = direction * speed
 	else:
-		velocity.x = move_toward(velocity.x, 0, speed)
+		velocity.x = move_toward(velocity.x, 0, speed * 3)
+		speed = move_toward(speed, 0, 300)
 
 	move_and_slide()

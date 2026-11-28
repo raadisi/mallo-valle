@@ -2,6 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://bscwvuccjovac" path="res://icon.svg" id="2_dka2y"]
 [ext_resource type="PackedScene" uid="uid://byuake25qxqq2" path="res://scenes/prefabs/player.tscn" id="2_kr2ft"]
+[ext_resource type="Texture2D" uid="uid://1y74ff88ys65" path="res://sprites/sprites/campfire-Sheet.png" id="3_kr2ft"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_bhunq"]
 size = Vector2(1154, 122)
@@ -58,3 +59,7 @@ texture = ExtResource("2_dka2y")
 
 [node name="Player" parent="." unique_id=1410146097 instance=ExtResource("2_kr2ft")]
 position = Vector2(96, 104)
+
+[node name="CampfireSheet" type="Sprite2D" parent="." unique_id=2129669987]
+position = Vector2(584, 336)
+texture = ExtResource("3_kr2ft")

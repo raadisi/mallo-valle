@@ -1,0 +1,47 @@
+[gd_scene format=3 uid="uid://cj81woh5s0odw"]
+
+[ext_resource type="Texture2D" uid="uid://1y74ff88ys65" path="res://sprites/sprites/campfire-Sheet.png" id="1_06law"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_t12ja"]
+atlas = ExtResource("1_06law")
+region = Rect2(0, 0, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7s2qi"]
+atlas = ExtResource("1_06law")
+region = Rect2(96, 0, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bcnt7"]
+atlas = ExtResource("1_06law")
+region = Rect2(192, 0, 96, 96)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_bhunq"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_t12ja")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7s2qi")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bcnt7")
+}],
+"loop": 1,
+"name": &"flame",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_riqys"]
+size = Vector2(160, 86)
+
+[node name="Campfire" type="Area2D" unique_id=1785593117]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=277013268]
+sprite_frames = SubResource("SpriteFrames_bhunq")
+animation = &"flame"
+autoplay = "flame"
+frame_progress = 0.6491961
+
+[node name="HealingArea" type="CollisionShape2D" parent="." unique_id=947453969]
+position = Vector2(-3, -5)
+shape = SubResource("RectangleShape2D_riqys")

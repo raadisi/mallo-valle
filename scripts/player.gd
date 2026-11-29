@@ -3,7 +3,7 @@ extends CharacterBody2D
 var speed:int
 const MAX_SPEED:int = 500.0
 
-var jump_velocity = -800.0
+var jump_velocity = -700.0
 
 # coyote time allows players to jump for a set time after leaving ground
 @export var coyote_time:float

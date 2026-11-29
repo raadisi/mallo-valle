@@ -19,6 +19,7 @@ radius = 16.0
 height = 42.0
 
 [node name="Player" type="CharacterBody2D" unique_id=1410146097]
+scale = Vector2(0.8785922, 0.8511683)
 script = ExtResource("1_tou0u")
 coyote_time = 0.17
 

@@ -14,9 +14,8 @@ animations = [{
 "speed": 5.0
 }]
 
-[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_bhunq"]
-radius = 16.0
-height = 42.0
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_l7pl7"]
+size = Vector2(25.04006, 35.245674)
 
 [node name="Player" type="CharacterBody2D" unique_id=1410146097]
 scale = Vector2(0.8785922, 0.8511683)
@@ -27,5 +26,5 @@ coyote_time = 0.17
 sprite_frames = SubResource("SpriteFrames_bhunq")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1322425895]
-position = Vector2(0, 6)
-shape = SubResource("CapsuleShape2D_bhunq")
+position = Vector2(-1.3568217e-07, 7.049134)
+shape = SubResource("RectangleShape2D_l7pl7")

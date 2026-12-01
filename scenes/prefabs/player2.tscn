@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://7a1rvwgw8tc1"]
+
+[ext_resource type="Script" uid="uid://bkbphj0vibdxi" path="res://scripts/player_2.gd" id="1_4a53p"]
+[ext_resource type="Texture2D" uid="uid://b6mxcxc1ivgsk" path="res://sprites/sprites/mallo2.png" id="2_4a53p"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_bhunq"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_4a53p")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_l7pl7"]
+size = Vector2(25.04006, 35.245674)
+
+[node name="Player" type="CharacterBody2D" unique_id=1410146097]
+scale = Vector2(0.8785922, 0.8511683)
+script = ExtResource("1_4a53p")
+coyote_time = 0.17
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1229499858]
+sprite_frames = SubResource("SpriteFrames_bhunq")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1322425895]
+position = Vector2(0, 6)
+shape = SubResource("RectangleShape2D_l7pl7")

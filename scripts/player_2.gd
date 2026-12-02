@@ -27,8 +27,15 @@ func _physics_process(delta):
 	if direction:
 		speed = move_toward(speed, MAX_SPEED, 100)
 		velocity.x = direction * speed
+		$AnimatedSprite2D.play("run")
+		
+		if velocity.x < 0:
+			$AnimatedSprite2D.flip_h = true
+		else:
+			$AnimatedSprite2D.flip_h = false
 	else:
 		velocity.x = move_toward(velocity.x, 0, speed * 3)
 		speed = move_toward(speed, 0, 300)
+		$AnimatedSprite2D.play("default")
 
 	move_and_slide()

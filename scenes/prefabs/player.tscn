@@ -2,6 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://c1a4qem0t5nst" path="res://sprites/sprites/mallo.png" id="1_06qtw"]
 [ext_resource type="Script" uid="uid://dc46dw5jx6trv" path="res://scripts/player.gd" id="1_tou0u"]
+[ext_resource type="Texture2D" uid="uid://df3uhgueehoxj" path="res://sprites/sprites/mallojump.png" id="3_8cdkg"]
 [ext_resource type="Texture2D" uid="uid://ccal8u6m02v88" path="res://sprites/sprites/mallorun.png" id="3_n0leu"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_8cdkg"]
@@ -39,6 +40,14 @@ animations = [{
 "speed": 5.0
 }, {
 "frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_8cdkg")
+}],
+"loop": 1,
+"name": &"jumping",
+"speed": 5.0
+}, {
+"frames": [{
 "duration": 0.2,
 "texture": SubResource("AtlasTexture_8cdkg")
 }, {
@@ -72,7 +81,6 @@ coyote_time = 0.17
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1229499858]
 sprite_frames = SubResource("SpriteFrames_bhunq")
-frame_progress = 0.86172605
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1322425895]
 position = Vector2(-1.3568217e-07, 7.049134)

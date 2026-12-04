@@ -2,6 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://c1a4qem0t5nst" path="res://sprites/sprites/mallo.png" id="1_06qtw"]
 [ext_resource type="Script" uid="uid://dc46dw5jx6trv" path="res://scripts/player.gd" id="1_tou0u"]
+[ext_resource type="Texture2D" uid="uid://ki44bjklyybw" path="res://sprites/sprites/mallodead.png" id="2_56dyf"]
 [ext_resource type="Texture2D" uid="uid://df3uhgueehoxj" path="res://sprites/sprites/mallojump.png" id="3_8cdkg"]
 [ext_resource type="Texture2D" uid="uid://ccal8u6m02v88" path="res://sprites/sprites/mallorun.png" id="3_n0leu"]
 
@@ -31,6 +32,14 @@ region = Rect2(320, 0, 64, 64)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_bhunq"]
 animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_56dyf")
+}],
+"loop": 1,
+"name": &"dead",
+"speed": 5.0
+}, {
 "frames": [{
 "duration": 1.0,
 "texture": ExtResource("1_06qtw")
@@ -81,7 +90,14 @@ coyote_time = 0.17
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1229499858]
 sprite_frames = SubResource("SpriteFrames_bhunq")
+autoplay = "default"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1322425895]
 position = Vector2(-1.3568217e-07, 7.049134)
 shape = SubResource("RectangleShape2D_l7pl7")
+
+[node name="DeathTimer" type="Timer" parent="." unique_id=145044728]
+wait_time = 20.0
+one_shot = true
+
+[connection signal="timeout" from="DeathTimer" to="." method="_on_death_timer_timeout"]

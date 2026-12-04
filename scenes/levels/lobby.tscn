@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://b8n3p2eed0rhg" path="res://sprites/sprites/tilesheet.png" id="4_l7pl7"]
 [ext_resource type="PackedScene" uid="uid://7a1rvwgw8tc1" path="res://scenes/prefabs/player2.tscn" id="4_lperp"]
 [ext_resource type="PackedScene" uid="uid://cj81woh5s0odw" path="res://scenes/prefabs/campfire.tscn" id="4_yo3ta"]
+[ext_resource type="Script" uid="uid://bxa4o5xbl611x" path="res://scripts/death_timer.gd" id="5_yo3ta"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_l7pl7"]
 friction = 0.1
@@ -117,3 +118,13 @@ text = "Welcome to the lobby!
 Player 1, you use the WASD keys.
 Player 2, you use the arrow keys.
 Both of you, walk off the edge of the map to begin. Be prepared!"
+
+[node name="DeathTimer" type="RichTextLabel" parent="." unique_id=1921578926]
+visible = false
+offset_left = 991.0
+offset_top = 236.0
+offset_right = 1203.0
+offset_bottom = 291.0
+text = "A Player has died!
+They have 20 seconds left"
+script = ExtResource("5_yo3ta")

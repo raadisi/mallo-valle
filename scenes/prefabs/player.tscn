@@ -90,6 +90,7 @@ coyote_time = 0.17
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1229499858]
 sprite_frames = SubResource("SpriteFrames_bhunq")
+animation = &"run"
 autoplay = "default"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1322425895]

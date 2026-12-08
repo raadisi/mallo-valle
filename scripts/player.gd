@@ -5,6 +5,9 @@ const MAX_SPEED:int = 500.0
 
 var jump_velocity = -700.0
 var is_jumping = false
+var current_anim = "default"
+
+var this_player_alive = true
 
 # coyote time allows players to jump for a set time after leaving ground
 @export var coyote_time:float
@@ -15,11 +18,11 @@ func _physics_process(delta):
 	if not is_on_floor():
 		velocity += get_gravity() * delta * 2
 		coyote_timer -= delta
-		$AnimatedSprite2D.play("jumping")
+		$AnimatedSprite2D.play("jumping") 
 		is_jumping = true
 	else:
 		coyote_timer = coyote_time
-		$AnimatedSprite2D.play("default") 
+		current_anim = "default"
 		is_jumping = false
 
 	# jumping
@@ -33,35 +36,42 @@ func _physics_process(delta):
 		speed = move_toward(speed, MAX_SPEED, 100)
 		velocity.x = direction * speed
 		if is_jumping == false:
-			$AnimatedSprite2D.play("run")
-		
-		if velocity.x < 0:
-			$AnimatedSprite2D.flip_h = true
-		else:
-			$AnimatedSprite2D.flip_h = false
+			current_anim = "run"
+		if this_player_alive == true:
+			if velocity.x < 0:
+				$AnimatedSprite2D.flip_h = true
+			else:
+				$AnimatedSprite2D.flip_h = false
 	else:
 		velocity.x = move_toward(velocity.x, 0, speed * 3)
 		speed = move_toward(speed, 0, 300)
-
-	move_and_slide()
+	
+	if this_player_alive == true:
+		move_and_slide()
+		$AnimatedSprite2D.play(current_anim)
+	
+#	Out of bounds kill
+	if position.y > 10000 or position.x > 10000:
+		death()
 
 func death():
 #	we check if both are dead, then call scene reload:
-	if ($"../DeathTimer".got_player_alive == false):
+	if ($"../DeathTimerLabel".got_player_alive == false):
 		get_tree().reload_current_scene()
 	else:
+		print("player died.")
 		$AnimatedSprite2D.play("dead")
-		$DeathTimer.start()
-#		THE PLAYER CAN STILL MOVE;
+		$DeathTimer.start(20)
+		this_player_alive = false
 
 #	if at least one player is alive, then we change to a dead sprite,
 #	set a timer for 30 seconds for the other player to survive through, 
 #	and then return the dead player to the campfire.
 
 func revive():
-	pass 
-#	IT SHOULD ALLOW A REVIVE IF THE DEAD (FROZEN) PLAYER IS TOUCHED BY ANOTHER BEFORE THE TIMER RUNS OUT
+	this_player_alive = true
+	$DeathTimer.stop()
 
 func _on_death_timer_timeout():
-	$"../DeathTimer".got_player_alive = false
+	$"../DeathTimerLabel".got_player_alive = false
 	self.queue_free()

@@ -11,6 +11,7 @@ config_version=5
 [application]
 
 config/name="Mallo~valle"
+config/tags=PackedStringArray("ongoing")
 run/main_scene="uid://cwcst4qabsoae"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 config/icon="res://icon.svg"

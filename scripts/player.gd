@@ -6,12 +6,17 @@ const MAX_SPEED:int = 500.0
 var jump_velocity = -700.0
 var is_jumping = false
 var current_anim = "default"
+var death_timer
 
 var this_player_alive = true
+signal player_death
 
 # coyote time allows players to jump for a set time after leaving ground
 @export var coyote_time:float
 var coyote_timer:float = 0
+
+func _ready():
+	add_to_group("players")
 
 func _physics_process(delta):
 	# gravity, snappier falling, coyote time check
@@ -49,20 +54,22 @@ func _physics_process(delta):
 	if this_player_alive == true:
 		move_and_slide()
 		$AnimatedSprite2D.play(current_anim)
+	else:
+		$AnimatedSprite2D.play("dead")
+		if $DeathTimer.is_stopped() == false:
+			death_timer = int($DeathTimer.get_time_left())
 	
 #	Out of bounds kill
 	if position.y > 10000 or position.x > 10000:
 		death()
+	
+	if Input.is_action_just_pressed("up_w"):
+		death()
 
 func death():
-#	we check if both are dead, then call scene reload:
-	if ($"../DeathTimerLabel".got_player_alive == false):
-		get_tree().reload_current_scene()
-	else:
-		print("player died.")
-		$AnimatedSprite2D.play("dead")
-		$DeathTimer.start(20)
-		this_player_alive = false
+	$DeathTimer.start(16)
+	this_player_alive = false
+	$"../DeathTimerLabel".visible = true
 
 #	if at least one player is alive, then we change to a dead sprite,
 #	set a timer for 30 seconds for the other player to survive through, 
@@ -74,4 +81,5 @@ func revive():
 
 func _on_death_timer_timeout():
 	$"../DeathTimerLabel".got_player_alive = false
+	player_death.emit()
 	self.queue_free()

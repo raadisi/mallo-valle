@@ -13,6 +13,11 @@ var this_player_alive = true
 @export var coyote_time:float
 var coyote_timer:float = 0
 
+
+# UPDATE THIS, OLD SCRIPT, USE THE PLAYER 1 COPYPASTE THEN CHANGE INPUTS
+
+
+
 func _physics_process(delta):
 	# gravity, snappier falling, coyote time check
 	if not is_on_floor():

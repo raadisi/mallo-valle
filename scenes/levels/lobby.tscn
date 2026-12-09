@@ -89,7 +89,7 @@ sources/0 = SubResource("TileSetAtlasSource_yo3ta")
 
 [node name="Lobby" type="Node2D" unique_id=1854854890]
 
-[node name="Player" parent="." unique_id=1410146097 instance=ExtResource("2_kr2ft")]
+[node name="Player" parent="." unique_id=1410146097 groups=["players", "threats"] instance=ExtResource("2_kr2ft")]
 position = Vector2(578, 541)
 
 [node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=688888592]
@@ -128,3 +128,5 @@ offset_bottom = 291.0
 text = "A Player has died!
 They have 20 seconds left"
 script = ExtResource("5_yo3ta")
+
+[connection signal="player_death" from="Player" to="DeathTimerLabel" method="on_player_death"]

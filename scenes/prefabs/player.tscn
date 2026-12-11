@@ -83,14 +83,17 @@ animations = [{
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_l7pl7"]
 size = Vector2(25.04006, 35.245674)
 
-[node name="Player" type="CharacterBody2D" unique_id=1410146097]
+[sub_resource type="CircleShape2D" id="CircleShape2D_bhunq"]
+radius = 21.657396
+
+[node name="Player" type="CharacterBody2D" unique_id=1410146097 groups=["players"]]
 scale = Vector2(0.8785922, 0.8511683)
 script = ExtResource("1_tou0u")
 coyote_time = 0.17
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1229499858]
 sprite_frames = SubResource("SpriteFrames_bhunq")
-animation = &"run"
+animation = &"dead"
 autoplay = "default"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1322425895]
@@ -101,4 +104,10 @@ shape = SubResource("RectangleShape2D_l7pl7")
 wait_time = 20.0
 one_shot = true
 
+[node name="ReviveBox" type="Area2D" parent="." unique_id=997702778]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ReviveBox" unique_id=868465776]
+shape = SubResource("CircleShape2D_bhunq")
+
 [connection signal="timeout" from="DeathTimer" to="." method="_on_death_timer_timeout"]
+[connection signal="body_entered" from="ReviveBox" to="." method="_on_body_entered"]

@@ -4,7 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://dph1htpxfmoo3" path="res://sprites/sprites/mallo2dead.png" id="2_1pgao"]
 [ext_resource type="Texture2D" uid="uid://b6mxcxc1ivgsk" path="res://sprites/sprites/mallo2.png" id="2_4a53p"]
 [ext_resource type="Texture2D" uid="uid://4jd6dvg7j7io" path="res://sprites/sprites/mallo2run.png" id="3_2n2cn"]
-[ext_resource type="Texture2D" uid="uid://df3uhgueehoxj" path="res://sprites/sprites/mallojump.png" id="4_dm4en"]
+[ext_resource type="Texture2D" uid="uid://dtyxa6mnjsgjp" path="res://sprites/sprites/mallo2jump.png" id="4_1pgao"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_nmvj2"]
 atlas = ExtResource("3_2n2cn")
@@ -50,7 +50,7 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("4_dm4en")
+"texture": ExtResource("4_1pgao")
 }],
 "loop": 1,
 "name": &"jumping",
@@ -83,16 +83,28 @@ animations = [{
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_l7pl7"]
 size = Vector2(25.04006, 35.245674)
 
-[node name="Player" type="CharacterBody2D" unique_id=1410146097]
+[sub_resource type="CircleShape2D" id="CircleShape2D_1pgao"]
+radius = 21.657396
+
+[node name="Player" type="CharacterBody2D" unique_id=1410146097 groups=["players"]]
 scale = Vector2(0.8785922, 0.8511683)
 script = ExtResource("1_4a53p")
 coyote_time = 0.17
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1229499858]
 sprite_frames = SubResource("SpriteFrames_bhunq")
-animation = &"jumping"
+animation = &"dead"
 autoplay = "default"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1322425895]
 position = Vector2(0, 6)
 shape = SubResource("RectangleShape2D_l7pl7")
+
+[node name="DeathTimer" type="Timer" parent="." unique_id=925000691]
+wait_time = 20.0
+one_shot = true
+
+[node name="ReviveBox" type="Area2D" parent="." unique_id=1705413458]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ReviveBox" unique_id=1377525506]
+shape = SubResource("CircleShape2D_1pgao")

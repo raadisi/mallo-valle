@@ -62,9 +62,6 @@ func _physics_process(delta):
 #	Out of bounds kill
 	if position.y > 10000 or position.x > 10000:
 		death()
-	
-	if Input.is_action_just_pressed("up_w"):
-		death()
 
 func death():
 	$DeathTimer.start(16)
@@ -83,3 +80,9 @@ func _on_death_timer_timeout():
 	$"../DeathTimerLabel".got_player_alive = false
 	player_death.emit()
 	self.queue_free()
+
+func _on_body_entered(body):
+	for node in get_tree().get_nodes_in_group("players"):
+		if body == node:
+			revive()
+			print("revived!")

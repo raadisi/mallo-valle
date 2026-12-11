@@ -89,7 +89,7 @@ sources/0 = SubResource("TileSetAtlasSource_yo3ta")
 
 [node name="Lobby" type="Node2D" unique_id=1854854890]
 
-[node name="Player" parent="." unique_id=1410146097 groups=["players", "threats"] instance=ExtResource("2_kr2ft")]
+[node name="Player" parent="." unique_id=1410146097 groups=["players"] instance=ExtResource("2_kr2ft")]
 position = Vector2(578, 541)
 
 [node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=688888592]
@@ -106,7 +106,7 @@ zoom = Vector2(1.2, 1.2)
 z_index = -2
 position = Vector2(809, 539)
 
-[node name="Player2" parent="." unique_id=1926823745 instance=ExtResource("4_lperp")]
+[node name="Player2" parent="." unique_id=1926823745 groups=["players"] instance=ExtResource("4_lperp")]
 position = Vector2(1088, 486)
 
 [node name="RichTextLabel" type="RichTextLabel" parent="." unique_id=1151664668]

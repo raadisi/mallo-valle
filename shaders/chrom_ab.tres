@@ -1,0 +1,12 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://bu4odej756swl"]
+
+[ext_resource type="Shader" uid="uid://d0w22caep2kt7" path="res://shaders/chrom_ab.gdshader" id="1_0of12"]
+[ext_resource type="Texture2D" uid="uid://bscwvuccjovac" path="res://icon.svg" id="2_hfbbi"]
+
+[resource]
+shader = ExtResource("1_0of12")
+shader_parameter/clouds = ExtResource("2_hfbbi")
+shader_parameter/dither_areas = ExtResource("2_hfbbi")
+shader_parameter/rifts = ExtResource("2_hfbbi")
+shader_parameter/steps = 8.0
+shader_parameter/edge_size = 0.0

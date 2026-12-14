@@ -1,0 +1,28 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://b85dyhvpnj01l"]
+
+[ext_resource type="Shader" uid="uid://bdh3ly7q7u7mo" path="res://shaders/night_sky.gdshader" id="1_dsqkb"]
+
+[resource]
+shader = ExtResource("1_dsqkb")
+shader_parameter/hour = 18.8290008943775
+shader_parameter/horizon_y = 0.9310000418934301
+shader_parameter/night_top = Color(0.03, 0.05, 0.13, 1)
+shader_parameter/night_horizon = Color(0.17, 0.2, 0.36, 1)
+shader_parameter/dawn_top = Color(0.25, 0.3, 0.55, 1)
+shader_parameter/dawn_horizon = Color(1, 0.72, 0.55, 1)
+shader_parameter/day_top = Color(0.3, 0.53, 0.86, 1)
+shader_parameter/day_horizon = Color(0.84, 0.91, 0.94, 1)
+shader_parameter/dusk_top = Color(0.22, 0.2, 0.44, 1)
+shader_parameter/dusk_horizon = Color(0.98, 0.58, 0.4, 1)
+shader_parameter/sun_color = Color(1, 0.96, 0.82, 1)
+shader_parameter/sun_size = 0.05
+shader_parameter/moon_color = Color(0.92, 0.94, 1, 1)
+shader_parameter/moon_size = 0.0
+shader_parameter/moon_phase = 0.55
+shader_parameter/glow = 0.0
+shader_parameter/arc_height = 1.0
+shader_parameter/star_density = 0.17200000817
+shader_parameter/twinkle = 1.0
+shader_parameter/clouds = 1.0
+shader_parameter/cloud_speed = 0.0010000033073799958
+shader_parameter/cloud_scale = 0.30000001192093

@@ -61,7 +61,7 @@ func _physics_process(delta):
 	
 #	Out of bounds kill
 	if position.y > 10000 or position.x > 10000:
-		death()
+		_on_death_timer_timeout() # called directly because the player is off the map
 
 func death():
 	$DeathTimer.start(16)

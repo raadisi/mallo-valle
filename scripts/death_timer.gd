@@ -7,13 +7,14 @@ var dead_player_count = 0
 func _process(delta):
 	for node in get_tree().get_nodes_in_group("players"):
 		if is_instance_valid(node):
-			timeleft = node.death_timer 
-			self.text = "A Player has died! They have " + str(timeleft) + " seconds left"
+			if node.this_player_conscious == false:
+				timeleft = node.death_timer 
+				self.text = "A Player has died! They have " + str(timeleft) + " seconds left"
+			elif (dead_player_count == 1):
+				$".".text = "One player is out."
+			elif (dead_player_count == 2):
+				$".".text = "Both players are out. Good night."
 
-func on_player_death():
+func on_player_death(): # only happens on permadeath
 	dead_player_count += 1
 	print("dead players: " , dead_player_count)
-	if dead_player_count == 1:
-		$".".text = "One player is out."
-	else:
-		$".".text = "Both players are out. Good night."

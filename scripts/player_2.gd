@@ -8,7 +8,7 @@ var is_jumping = false
 var current_anim = "default"
 var death_timer
 
-var this_player_alive = true
+var this_player_conscious = true
 signal player_death
 
 # coyote time allows players to jump for a set time after leaving ground
@@ -42,7 +42,7 @@ func _physics_process(delta):
 		velocity.x = direction * speed
 		if is_jumping == false:
 			current_anim = "run"
-		if this_player_alive == true:
+		if this_player_conscious == true:
 			if velocity.x < 0:
 				$AnimatedSprite2D.flip_h = true
 			else:
@@ -51,7 +51,7 @@ func _physics_process(delta):
 		velocity.x = move_toward(velocity.x, 0, speed * 3)
 		speed = move_toward(speed, 0, 300)
 	
-	if this_player_alive == true:
+	if this_player_conscious == true:
 		move_and_slide()
 		$AnimatedSprite2D.play(current_anim)
 	else:
@@ -61,11 +61,11 @@ func _physics_process(delta):
 	
 #	Out of bounds kill
 	if position.y > 10000 or position.x > 10000:
-		death()
+		_on_death_timer_timeout() # called directly because the player is off the map
 
-func death():
+func knockout():
 	$DeathTimer.start(16)
-	this_player_alive = false
+	this_player_conscious = false
 	$"../DeathTimerLabel".visible = true
 
 #	if at least one player is alive, then we change to a dead sprite,
@@ -73,7 +73,7 @@ func death():
 #	and then return the dead player to the campfire.
 
 func revive():
-	this_player_alive = true
+	this_player_conscious = true
 	$DeathTimer.stop()
 
 func _on_death_timer_timeout():
@@ -83,6 +83,5 @@ func _on_death_timer_timeout():
 
 func _on_body_entered(body):
 	for node in get_tree().get_nodes_in_group("players"):
-		if body == node:
+		if body == node && this_player_conscious == false:
 			revive()
-			print("revived!")

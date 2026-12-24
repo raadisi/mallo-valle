@@ -23,7 +23,7 @@ func _physics_process(delta):
 	if not is_on_floor():
 		velocity += get_gravity() * delta * 2
 		coyote_timer -= delta
-		$AnimatedSprite2D.play("jumping") 
+		current_anim = "jumping"
 		is_jumping = true
 	else:
 		coyote_timer = coyote_time
@@ -67,10 +67,6 @@ func knockout():
 	$DeathTimer.start(16)
 	this_player_conscious = false
 	$"../DeathTimerLabel".visible = true
-
-#	if at least one player is alive, then we change to a dead sprite,
-#	set a timer for 30 seconds for the other player to survive through, 
-#	and then return the dead player to the campfire.
 
 func revive():
 	this_player_conscious = true

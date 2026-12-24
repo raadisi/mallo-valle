@@ -58,7 +58,6 @@ func _physics_process(delta):
 		$AnimatedSprite2D.play("dead")
 		if $DeathTimer.is_stopped() == false:
 			death_timer = int($DeathTimer.get_time_left())
-	print(velocity.x)
 	
 #	Out of bounds kill
 	if position.y > 10000 or position.x > 10000:

@@ -93,7 +93,6 @@ coyote_time = 0.17
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1229499858]
 sprite_frames = SubResource("SpriteFrames_bhunq")
-animation = &"dead"
 autoplay = "default"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1322425895]
@@ -108,3 +107,5 @@ one_shot = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="ReviveBox" unique_id=1377525506]
 shape = SubResource("CircleShape2D_1pgao")
+
+[connection signal="body_entered" from="ReviveBox" to="." method="_on_body_entered"]

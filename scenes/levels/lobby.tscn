@@ -369,10 +369,10 @@ position = Vector2(809, 539)
 position = Vector2(1088, 486)
 
 [node name="RichTextLabel" type="RichTextLabel" parent="." unique_id=1151664668]
-offset_left = 451.0
-offset_top = 257.0
-offset_right = 1065.0
-offset_bottom = 359.0
+offset_left = 441.0
+offset_top = 247.0
+offset_right = 1055.0
+offset_bottom = 349.0
 text = "Welcome to the lobby!
 Player 1, you use the WASD keys.
 Player 2, you use the arrow keys.
@@ -380,12 +380,18 @@ Both of you, walk off the edge of the map to begin. Be prepared!"
 
 [node name="DeathTimerLabel" type="RichTextLabel" parent="." unique_id=1921578926]
 visible = false
-offset_left = 991.0
-offset_top = 236.0
-offset_right = 1203.0
-offset_bottom = 291.0
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = 884.0
+offset_top = 249.0
+offset_right = 1184.0
+offset_bottom = 304.0
+grow_horizontal = 2
 text = "A Player has died!
 They have 20 seconds left"
+fit_content = true
+scroll_active = false
 script = ExtResource("5_yo3ta")
 
 [node name="CRT Filter" type="Sprite2D" parent="." unique_id=1149402251]
@@ -402,3 +408,4 @@ scale = Vector2(2.3939834, 1.6807479)
 texture = ExtResource("8_e1nvq")
 
 [connection signal="player_death" from="Player" to="DeathTimerLabel" method="on_player_death"]
+[connection signal="player_death" from="Player2" to="DeathTimerLabel" method="on_player_death"]

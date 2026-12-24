@@ -23,7 +23,7 @@ func _physics_process(delta):
 	if not is_on_floor():
 		velocity += get_gravity() * delta * 2
 		coyote_timer -= delta
-		$AnimatedSprite2D.play("jumping") 
+		current_anim = "jumping"
 		is_jumping = true
 	else:
 		coyote_timer = coyote_time
@@ -48,7 +48,7 @@ func _physics_process(delta):
 			else:
 				$AnimatedSprite2D.flip_h = false
 	else:
-		velocity.x = move_toward(velocity.x, 0, speed * 3)
+		velocity.x = move_toward(velocity.x, 0, (speed+3) * 3) # extra +3 prevents no friction (had a bug where bumping the ceiling would let him slide)
 		speed = move_toward(speed, 0, 300)
 	
 	if this_player_conscious == true:
@@ -58,19 +58,16 @@ func _physics_process(delta):
 		$AnimatedSprite2D.play("dead")
 		if $DeathTimer.is_stopped() == false:
 			death_timer = int($DeathTimer.get_time_left())
+	print(velocity.x)
 	
 #	Out of bounds kill
 	if position.y > 10000 or position.x > 10000:
-		_on_death_timer_timeout() # called directly because the player is off the map
+		_on_death_timer_timeout() # called directly because the player is off the map and can't be revived
 
 func knockout():
 	$DeathTimer.start(16)
 	this_player_conscious = false
 	$"../DeathTimerLabel".visible = true
-
-#	if at least one player is alive, then we change to a dead sprite,
-#	set a timer for 30 seconds for the other player to survive through, 
-#	and then return the dead player to the campfire.
 
 func revive():
 	this_player_conscious = true
@@ -78,6 +75,7 @@ func revive():
 
 func _on_death_timer_timeout():
 	$"../DeathTimerLabel".got_player_alive = false
+	$"../DeathTimerLabel".visible = true # needed to add this because i call this directly for instakills
 	player_death.emit()
 	self.queue_free()
 

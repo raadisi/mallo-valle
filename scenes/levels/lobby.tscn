@@ -394,6 +394,10 @@ fit_content = true
 scroll_active = false
 script = ExtResource("5_yo3ta")
 
+[node name="WorldResetTimer" type="Timer" parent="DeathTimerLabel" unique_id=50226370]
+wait_time = 3.0
+one_shot = true
+
 [node name="CRT Filter" type="Sprite2D" parent="." unique_id=1149402251]
 material = SubResource("ShaderMaterial_h8nri")
 position = Vector2(769.5, 475.5)
@@ -409,3 +413,4 @@ texture = ExtResource("8_e1nvq")
 
 [connection signal="player_death" from="Player" to="DeathTimerLabel" method="on_player_death"]
 [connection signal="player_death" from="Player2" to="DeathTimerLabel" method="on_player_death"]
+[connection signal="timeout" from="DeathTimerLabel/WorldResetTimer" to="DeathTimerLabel" method="_on_world_reset_timer_timeout"]

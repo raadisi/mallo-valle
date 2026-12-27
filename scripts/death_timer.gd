@@ -15,7 +15,17 @@ func _process(delta):
 		$".".text = "One player is out."
 	elif (dead_player_count == 2):
 		$".".text = "Both players are out. Good night."
+		reset()
+		dead_player_count += 1 # to break the loop after calling reset once
+	elif dead_player_count > 2:
+		$".".text = "Both players are out. Good night."
 
 func on_player_death(): # only happens on permadeath
 	dead_player_count += 1
 	print("dead players: " , dead_player_count)
+
+func reset():
+	$WorldResetTimer.start()
+
+func _on_world_reset_timer_timeout():
+	get_tree().reload_current_scene()

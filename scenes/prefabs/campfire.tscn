@@ -32,7 +32,7 @@ animations = [{
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_riqys"]
-size = Vector2(160, 86)
+size = Vector2(86, 72)
 
 [node name="Campfire" type="Area2D" unique_id=1785593117]
 
@@ -42,6 +42,6 @@ animation = &"flame"
 autoplay = "flame"
 frame_progress = 0.6491961
 
-[node name="HealingArea" type="CollisionShape2D" parent="." unique_id=947453969]
-position = Vector2(-3, -5)
+[node name="Area2D" type="CollisionShape2D" parent="." unique_id=947453969]
+position = Vector2(-1, 2)
 shape = SubResource("RectangleShape2D_riqys")

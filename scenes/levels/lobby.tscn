@@ -1,6 +1,7 @@
 [gd_scene format=4 uid="uid://cwcst4qabsoae"]
 
 [ext_resource type="PackedScene" uid="uid://byuake25qxqq2" path="res://scenes/prefabs/player.tscn" id="2_kr2ft"]
+[ext_resource type="Script" uid="uid://bdg6m0c0xirp8" path="res://scripts/campfire.gd" id="4_e1nvq"]
 [ext_resource type="Texture2D" uid="uid://b8n3p2eed0rhg" path="res://sprites/sprites/tilesheet.png" id="4_l7pl7"]
 [ext_resource type="PackedScene" uid="uid://7a1rvwgw8tc1" path="res://scenes/prefabs/player2.tscn" id="4_lperp"]
 [ext_resource type="PackedScene" uid="uid://cj81woh5s0odw" path="res://scenes/prefabs/campfire.tscn" id="4_yo3ta"]
@@ -364,6 +365,7 @@ zoom = Vector2(1.2, 1.2)
 [node name="Campfire" parent="." unique_id=1785593117 instance=ExtResource("4_yo3ta")]
 z_index = -2
 position = Vector2(809, 539)
+script = ExtResource("4_e1nvq")
 
 [node name="Player2" parent="." unique_id=1926823745 instance=ExtResource("4_lperp")]
 position = Vector2(1088, 486)
@@ -376,7 +378,7 @@ offset_bottom = 349.0
 text = "Welcome to the lobby!
 Player 1, you use the WASD keys.
 Player 2, you use the arrow keys.
-Both of you, walk off the edge of the map to begin. Be prepared!"
+Both of you, sit by the campfire to begin."
 
 [node name="DeathTimerLabel" type="RichTextLabel" parent="." unique_id=1921578926]
 visible = false
@@ -412,5 +414,7 @@ scale = Vector2(2.3939834, 1.6807479)
 texture = ExtResource("8_e1nvq")
 
 [connection signal="player_death" from="Player" to="DeathTimerLabel" method="on_player_death"]
+[connection signal="body_entered" from="Campfire" to="Campfire" method="_on_body_entered"]
+[connection signal="body_exited" from="Campfire" to="Campfire" method="_on_body_exited"]
 [connection signal="player_death" from="Player2" to="DeathTimerLabel" method="on_player_death"]
 [connection signal="timeout" from="DeathTimerLabel/WorldResetTimer" to="DeathTimerLabel" method="_on_world_reset_timer_timeout"]

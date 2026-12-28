@@ -8,6 +8,7 @@
 [ext_resource type="Script" uid="uid://bxa4o5xbl611x" path="res://scripts/death_timer.gd" id="5_yo3ta"]
 [ext_resource type="Material" uid="uid://b85dyhvpnj01l" path="res://shaders/night_sky.tres" id="7_tqhma"]
 [ext_resource type="Texture2D" uid="uid://c8ab5dg0wbltd" path="res://sprites/sprites/plainsprite.png" id="8_e1nvq"]
+[ext_resource type="Texture2D" uid="uid://dsw1yrr8mffxq" path="res://sprites/sprites/continue.png" id="9_tqhma"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_l7pl7"]
 friction = 0.1
@@ -380,15 +381,30 @@ Player 1, you use the WASD keys.
 Player 2, you use the arrow keys.
 Both of you, sit by the campfire to begin."
 
-[node name="DeathTimerLabel" type="RichTextLabel" parent="." unique_id=1921578926]
+[node name="EssentialUI" type="Control" parent="." unique_id=118163748]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 884.0
+offset_top = 249.0
+offset_right = 924.0
+offset_bottom = 289.0
+
+[node name="CRT Filter" type="Sprite2D" parent="EssentialUI" unique_id=1149402251]
+z_index = 10
+material = SubResource("ShaderMaterial_h8nri")
+position = Vector2(-114.5, 226.5)
+scale = Vector2(2.1030703, 1.3227383)
+texture = ExtResource("8_e1nvq")
+
+[node name="DeathTimerLabel" type="RichTextLabel" parent="EssentialUI" unique_id=1921578926]
 visible = false
+layout_mode = 1
 anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
-offset_left = 884.0
-offset_top = 249.0
-offset_right = 1184.0
-offset_bottom = 304.0
+offset_left = -20.0
+offset_right = 280.0
+offset_bottom = 55.0
 grow_horizontal = 2
 text = "A Player has died!
 They have 20 seconds left"
@@ -396,25 +412,40 @@ fit_content = true
 scroll_active = false
 script = ExtResource("5_yo3ta")
 
-[node name="WorldResetTimer" type="Timer" parent="DeathTimerLabel" unique_id=50226370]
+[node name="WorldResetTimer" type="Timer" parent="EssentialUI/DeathTimerLabel" unique_id=50226370]
 wait_time = 3.0
 one_shot = true
 
-[node name="CRT Filter" type="Sprite2D" parent="." unique_id=1149402251]
-material = SubResource("ShaderMaterial_h8nri")
-position = Vector2(769.5, 475.5)
-scale = Vector2(2.1030703, 1.3227383)
-texture = ExtResource("8_e1nvq")
-
-[node name="Night Sky" type="Sprite2D" parent="." unique_id=351959215]
+[node name="Night Sky" type="Sprite2D" parent="EssentialUI" unique_id=351959215]
 z_index = -1000
 material = ExtResource("7_tqhma")
-position = Vector2(776.1719, 482.2871)
+position = Vector2(-107.828125, 233.28711)
 scale = Vector2(2.3939834, 1.6807479)
 texture = ExtResource("8_e1nvq")
 
-[connection signal="player_death" from="Player" to="DeathTimerLabel" method="on_player_death"]
+[node name="CompletionScreen" type="Control" parent="EssentialUI" unique_id=1449684512]
+z_index = 1
+anchors_preset = 0
+offset_left = -393.0
+offset_top = 106.0
+offset_right = 169.0
+offset_bottom = 323.0
+
+[node name="ContinueButton" type="TextureButton" parent="EssentialUI/CompletionScreen" unique_id=397030707]
+layout_mode = 0
+offset_left = 104.0
+offset_top = 197.0
+offset_right = 264.0
+offset_bottom = 261.0
+scale = Vector2(2.1277807, 2.2781942)
+texture_normal = ExtResource("9_tqhma")
+texture_pressed = ExtResource("9_tqhma")
+texture_hover = ExtResource("9_tqhma")
+texture_disabled = ExtResource("9_tqhma")
+texture_focused = ExtResource("9_tqhma")
+
+[connection signal="player_death" from="Player" to="EssentialUI/DeathTimerLabel" method="on_player_death"]
 [connection signal="body_entered" from="Campfire" to="Campfire" method="_on_body_entered"]
 [connection signal="body_exited" from="Campfire" to="Campfire" method="_on_body_exited"]
-[connection signal="player_death" from="Player2" to="DeathTimerLabel" method="on_player_death"]
-[connection signal="timeout" from="DeathTimerLabel/WorldResetTimer" to="DeathTimerLabel" method="_on_world_reset_timer_timeout"]
+[connection signal="player_death" from="Player2" to="EssentialUI/DeathTimerLabel" method="on_player_death"]
+[connection signal="timeout" from="EssentialUI/DeathTimerLabel/WorldResetTimer" to="EssentialUI/DeathTimerLabel" method="_on_world_reset_timer_timeout"]

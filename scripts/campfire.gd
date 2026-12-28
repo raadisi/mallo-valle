@@ -12,7 +12,7 @@ func _on_body_entered(body):
 		if body == node:
 			players_by_the_fire += 1
 	
-	if $"../DeathTimerLabel".dead_player_count == 0:
+	if $"../EssentialUI/DeathTimerLabel".dead_player_count == 0:
 		if players_by_the_fire > 1:
 #			flawless victory
 			print("you both win :D")

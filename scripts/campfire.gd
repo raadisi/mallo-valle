@@ -1,6 +1,13 @@
 extends Area2D
 
 var players_by_the_fire:int = 0
+var stars_1 = preload("res://sprites/sprites/endmenu_1star.png")
+var stars_2 = preload("res://sprites/sprites/endmenu_2star.png")
+var stars_3 = preload("res://sprites/sprites/endmenu_3star.png")
+
+# one point is awarded just for winning at all, and the second is 
+# awarded by default, and subtracted on timeout
+var bonuspoints:int = 1
 
 # The goal here is to check if the two players are there in the campfire's
 # range. if they are, then the next level commences.
@@ -14,16 +21,33 @@ func _on_body_entered(body):
 	
 	if $"../EssentialUI/DeathTimerLabel".dead_player_count == 0:
 		if players_by_the_fire > 1:
-#			flawless victory
-			print("you both win :D")
-#			give a score end, maybe a menu to go to the next, freeze it all idk
-	else: 
+			bonuspoints += 1
+			
+			if bonuspoints > 1:
+				$"../EssentialUI/CompletionScreen/TextureRect".texture = stars_3
+				$"../EssentialUI/CompletionScreen".visible = true
+			elif bonuspoints == 1:
+				$"../EssentialUI/CompletionScreen/TextureRect".texture = stars_2
+				$"../EssentialUI/CompletionScreen".visible = true
+			else:
+				$"../EssentialUI/CompletionScreen/TextureRect".texture = stars_1
+				$"../EssentialUI/CompletionScreen".visible = true
+	else:
 		if players_by_the_fire > 0:
-#			flawed victory
-			print("you win")
-			#give a score end, maybe a menu to go to the next, freeze it all idk
+			if bonuspoints > 1:
+				$"../EssentialUI/CompletionScreen/TextureRect".texture = stars_3
+				$"../EssentialUI/CompletionScreen".visible = true
+			elif bonuspoints == 1:
+				$"../EssentialUI/CompletionScreen/TextureRect".texture = stars_2
+				$"../EssentialUI/CompletionScreen".visible = true
+			else:
+				$"../EssentialUI/CompletionScreen/TextureRect".texture = stars_1
+				$"../EssentialUI/CompletionScreen".visible = true
 
 func _on_body_exited(body):
 	for node in get_tree().get_nodes_in_group("players"):
 		if body == node:
 			players_by_the_fire -= 1
+
+func _on_bonus_timer_timeout():
+	bonuspoints -= 1

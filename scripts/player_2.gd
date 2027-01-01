@@ -66,15 +66,15 @@ func _physics_process(delta):
 func knockout():
 	$DeathTimer.start(16)
 	this_player_conscious = false
-	$"../EssentialUI/DeathTimerLabel".visible = true
+	$"../Camera2D/EssentialUI/DeathTimerLabel".visible = true
 
 func revive():
 	this_player_conscious = true
 	$DeathTimer.stop()
 
 func _on_death_timer_timeout():
-	$"../EssentialUI/DeathTimerLabel".got_player_alive = false
-	$"../EssentialUI/DeathTimerLabel".visible = true # needed to add this because i call this directly for instakills
+	$"../Camera2D/EssentialUI/DeathTimerLabel".got_player_alive = false
+	$"../Camera2D/EssentialUI/DeathTimerLabel".visible = true # needed to add this because i call this directly for instakills
 	player_death.emit()
 	self.queue_free()
 

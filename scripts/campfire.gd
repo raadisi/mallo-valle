@@ -19,30 +19,30 @@ func _on_body_entered(body):
 		if body == node:
 			players_by_the_fire += 1
 	
-	if $"../EssentialUI/DeathTimerLabel".dead_player_count == 0:
+	if $"../Camera2D/EssentialUI/DeathTimerLabel".dead_player_count == 0:
 		if players_by_the_fire > 1:
 			bonuspoints += 1
 			
 			if bonuspoints > 1:
-				$"../EssentialUI/CompletionScreen/TextureRect".texture = stars_3
-				$"../EssentialUI/CompletionScreen".visible = true
+				$"../Camera2D/EssentialUI/CompletionScreen/TextureRect".texture = stars_3
+				$"../Camera2D/EssentialUI/CompletionScreen".visible = true
 			elif bonuspoints == 1:
-				$"../EssentialUI/CompletionScreen/TextureRect".texture = stars_2
-				$"../EssentialUI/CompletionScreen".visible = true
+				$"../Camera2D/EssentialUI/CompletionScreen/TextureRect".texture = stars_2
+				$"../Camera2D/EssentialUI/CompletionScreen".visible = true
 			else:
-				$"../EssentialUI/CompletionScreen/TextureRect".texture = stars_1
-				$"../EssentialUI/CompletionScreen".visible = true
+				$"../Camera2D/EssentialUI/CompletionScreen/TextureRect".texture = stars_1
+				$"../Camera2D/EssentialUI/CompletionScreen".visible = true
 	else:
 		if players_by_the_fire > 0:
 			if bonuspoints > 1:
-				$"../EssentialUI/CompletionScreen/TextureRect".texture = stars_3
-				$"../EssentialUI/CompletionScreen".visible = true
+				$"../Camera2D/EssentialUI/CompletionScreen/TextureRect".texture = stars_3
+				$"../Camera2D/EssentialUI/CompletionScreen".visible = true
 			elif bonuspoints == 1:
-				$"../EssentialUI/CompletionScreen/TextureRect".texture = stars_2
-				$"../EssentialUI/CompletionScreen".visible = true
+				$"../Camera2D/EssentialUI/CompletionScreen/TextureRect".texture = stars_2
+				$"../Camera2D/EssentialUI/CompletionScreen".visible = true
 			else:
-				$"../EssentialUI/CompletionScreen/TextureRect".texture = stars_1
-				$"../EssentialUI/CompletionScreen".visible = true
+				$"../Camera2D/EssentixalUI/CompletionScreen/TextureRect".texture = stars_1
+				$"../Camera2D/EssentialUI/CompletionScreen".visible = true
 
 func _on_body_exited(body):
 	for node in get_tree().get_nodes_in_group("players"):

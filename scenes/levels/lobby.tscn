@@ -8,14 +8,16 @@
 [ext_resource type="Script" uid="uid://bxa4o5xbl611x" path="res://scripts/death_timer.gd" id="5_yo3ta"]
 [ext_resource type="Material" uid="uid://b85dyhvpnj01l" path="res://shaders/night_sky.tres" id="7_tqhma"]
 [ext_resource type="Texture2D" uid="uid://c8ab5dg0wbltd" path="res://sprites/sprites/plainsprite.png" id="8_e1nvq"]
+[ext_resource type="Script" uid="uid://dnx8xhstxxyje" path="res://scripts/continue_button.gd" id="9_0g4rw"]
 [ext_resource type="Texture2D" uid="uid://dsw1yrr8mffxq" path="res://sprites/sprites/continue.png" id="9_tqhma"]
+[ext_resource type="PackedScene" uid="uid://cgx6rf5aepgch" path="res://scenes/levels/level_1.tscn" id="10_kono7"]
 [ext_resource type="Texture2D" uid="uid://b8ivrncdvr4pg" path="res://sprites/sprites/endmenu_1star.png" id="10_mi0gr"]
 [ext_resource type="Script" uid="uid://dku76w41llcny" path="res://scripts/bonus_timer.gd" id="11_e4iki"]
 
-[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_l7pl7"]
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_u0xio"]
 friction = 0.1
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_yo3ta"]
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_2hw2h"]
 texture = ExtResource("4_l7pl7")
 texture_region_size = Vector2i(32, 32)
 0:0/0 = 0
@@ -89,11 +91,11 @@ texture_region_size = Vector2i(32, 32)
 [sub_resource type="TileSet" id="TileSet_riqys"]
 tile_size = Vector2i(32, 32)
 physics_layer_0/collision_layer = 1
-physics_layer_0/physics_material = SubResource("PhysicsMaterial_l7pl7")
+physics_layer_0/physics_material = SubResource("PhysicsMaterial_u0xio")
 physics_layer_1/collision_layer = 1
-sources/0 = SubResource("TileSetAtlasSource_yo3ta")
+sources/0 = SubResource("TileSetAtlasSource_2hw2h")
 
-[sub_resource type="Shader" id="Shader_lperp"]
+[sub_resource type="Shader" id="Shader_lad67"]
 code = "/*
 Shader from Godot Shaders - the free shader library.
 godotshaders.com/shader/VHS-and-CRT-monitor-effect
@@ -327,7 +329,7 @@ void fragment()
 }"
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_h8nri"]
-shader = SubResource("Shader_lperp")
+shader = SubResource("Shader_lad67")
 shader_parameter/overlay = true
 shader_parameter/scanlines_opacity = 0.0
 shader_parameter/scanlines_width = 0.0400000019
@@ -355,50 +357,40 @@ shader_parameter/vignette_opacity = 0.418000019855
 [node name="Player" parent="." unique_id=1410146097 instance=ExtResource("2_kr2ft")]
 position = Vector2(578, 541)
 
+[node name="Player2" parent="." unique_id=1926823745 instance=ExtResource("4_lperp")]
+position = Vector2(1088, 486)
+
 [node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=688888592]
 scale = Vector2(1.5, 1.5)
 tile_map_data = PackedByteArray("AAAJAAwAAAABAAAAAAAVAAwAAAADAAAAAAAKAAwAAAACAAAAAAALAAwAAAACAAAAAAAMAAwAAAACAAAAAAANAAwAAAACAAAAAAAOAAwAAAACAAAAAAAPAAwAAAACAAAAAAAQAAwAAAACAAAAAAARAAwAAAACAAAAAAASAAwAAAACAAAAAAATAAwAAAACAAAAAAAUAAwAAAACAAAAAAAJAA0AAAABAAEAAAAJAA4AAAABAAEAAAAJAA8AAAABAAEAAAAVAA0AAAADAAEAAAAVAA4AAAADAAEAAAAVAA8AAAADAAEAAAAVABAAAAADAAEAAAAUAA4AAAACAAEAAAAUAA0AAAACAAEAAAAUAA8AAAACAAEAAAATAA4AAAACAAEAAAATAA0AAAACAAEAAAASAA8AAAACAAEAAAATAA8AAAACAAEAAAASAA0AAAACAAEAAAARAA0AAAACAAEAAAAQAA0AAAACAAEAAAAPAA0AAAACAAEAAAAOAA0AAAACAAEAAAANAA0AAAACAAEAAAAMAA0AAAACAAEAAAALAA0AAAACAAEAAAAKAA0AAAACAAEAAAAKAA4AAAACAAEAAAAKAA8AAAACAAEAAAALAA8AAAACAAEAAAAMAA8AAAACAAEAAAANAA8AAAACAAEAAAAOAA8AAAACAAEAAAAPAA8AAAACAAEAAAAQAA8AAAACAAEAAAARAA8AAAACAAEAAAASAA4AAAACAAEAAAARAA4AAAACAAEAAAAQAA4AAAACAAEAAAAPAA4AAAACAAEAAAAOAA4AAAACAAEAAAANAA4AAAACAAEAAAAMAA4AAAACAAEAAAALAA4AAAACAAEAAAAIAAoAAAADAAEAAAAIAAsAAAADAAEAAAAIAAwAAAADAAEAAAAIAA0AAAADAAEAAAAIAA4AAAADAAEAAAAIAA8AAAADAAEAAAAHAAoAAAACAAEAAAAHAAsAAAACAAEAAAAHAAwAAAACAAEAAAAHAA0AAAACAAEAAAAHAA4AAAACAAEAAAAHAA8AAAACAAEAAAAGAAoAAAACAAEAAAAGAAsAAAACAAEAAAAGAAwAAAACAAEAAAAGAA0AAAACAAEAAAAGAA4AAAACAAEAAAAGAA8AAAACAAEAAAAGAAYAAAACAAEAAAAGAAcAAAACAAEAAAAGAAgAAAACAAEAAAAHAAcAAAADAAEAAAAHAAgAAAACAAEAAAAGAAUAAAADAAAAAAAHAAYAAAADAAAAAAAIAAgAAAADAAAAAAAIAAkAAAADAAEAAAAHAAkAAAACAAEAAAAGAAkAAAACAAEAAAAIAAYAAAAJAAEAAAAIAAcAAAAJAAIAAAAHAAQAAAAJAAEAAAAHAAUAAAAJAAIAAAAGAAMAAAAJAAEAAAAGAAQAAAAJAAIAAAAJAAoAAAAJAAEAAAAJAAsAAAAJAAIAAAAKAAoAAAAIAAEAAAAKAAsAAAAIAAEAAAAUAAkAAAAIAAAAAAAUAAoAAAAIAAEAAAAUAAsAAAAIAAIAAAAVAAsAAAAIAAIAAAAVAAoAAAAIAAEAAAATAAsAAAAIAAIAAAATAAoAAAAIAAEAAAATAAkAAAAIAAEAAAATAAgAAAAIAAAAAAAVAAkAAAAIAAEAAAAVAAgAAAAIAAAAAAAJAAgAAAAKAAIAAAAKAAgAAAALAAIAAAALAAgAAAALAAEAAAAKAAkAAAAIAAEAAAAOAAkAAAAIAAEAAAAOAAoAAAAIAAEAAAAOAAsAAAAIAAIAAAAYAAsAAAALAAAAAAAYAAwAAAAIAAEAAAAYAA0AAAALAAAAAAAYAA4AAAAIAAEAAAAYAA8AAAAIAAEAAAAYAAoAAAAIAAEAAAAYAAgAAAALAAAAAAAXAA0AAAAKAAAAAAAZAA0AAAAMAAAAAAAXAAsAAAALAAAAAAAZAAsAAAALAAAAAAAWAAsAAAAKAAAAAAAXAAgAAAAKAAAAAAAZAAgAAAAMAAAAAAAYAAkAAAAIAAEAAAAYAAUAAAAFAAAAAAAZAAUAAAAGAAAAAAAaAAUAAAAHAAAAAAAYAAYAAAAFAAIAAAAZAAYAAAAGAAIAAAAaAAYAAAAHAAIAAAAYAAQAAAAMAAEAAAAZAAQAAAAMAAEAAAAOAAcAAAAIAAAAAAAOAAgAAAAIAAEAAAA=")
 tile_set = SubResource("TileSet_riqys")
 y_sort_origin = 1
 
-[node name="Camera2D" type="Camera2D" parent="." unique_id=1434236654]
-position = Vector2(769, 476)
-zoom = Vector2(1.2, 1.2)
-
 [node name="Campfire" parent="." unique_id=1785593117 instance=ExtResource("4_yo3ta")]
 z_index = -2
 position = Vector2(809, 539)
 script = ExtResource("4_e1nvq")
 
-[node name="Player2" parent="." unique_id=1926823745 instance=ExtResource("4_lperp")]
-position = Vector2(1088, 486)
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1434236654]
+position = Vector2(769, 476)
+zoom = Vector2(1.2, 1.2)
 
-[node name="RichTextLabel" type="RichTextLabel" parent="." unique_id=1151664668]
-offset_left = 441.0
-offset_top = 247.0
-offset_right = 1055.0
-offset_bottom = 349.0
-text = "Welcome to the lobby!
-Player 1, you use the WASD keys.
-Player 2, you use the arrow keys.
-Both of you, sit by the campfire to begin."
-
-[node name="EssentialUI" type="Control" parent="." unique_id=118163748]
+[node name="EssentialUI" type="Control" parent="Camera2D" unique_id=118163748]
 layout_mode = 3
 anchors_preset = 0
-offset_left = 884.0
-offset_top = 249.0
-offset_right = 924.0
-offset_bottom = 289.0
+offset_left = 115.0
+offset_top = -227.0
+offset_right = 155.0
+offset_bottom = -187.0
 
-[node name="CRT Filter" type="Sprite2D" parent="EssentialUI" unique_id=1149402251]
+[node name="CRT Filter" type="Sprite2D" parent="Camera2D/EssentialUI" unique_id=1149402251]
 z_index = 10
 material = SubResource("ShaderMaterial_h8nri")
 position = Vector2(-114.5, 226.5)
 scale = Vector2(2.1030703, 1.3227383)
 texture = ExtResource("8_e1nvq")
 
-[node name="DeathTimerLabel" type="RichTextLabel" parent="EssentialUI" unique_id=1921578926]
+[node name="DeathTimerLabel" type="RichTextLabel" parent="Camera2D/EssentialUI" unique_id=1921578926]
 visible = false
 layout_mode = 1
 anchors_preset = 5
@@ -415,27 +407,28 @@ fit_content = true
 scroll_active = false
 script = ExtResource("5_yo3ta")
 
-[node name="WorldResetTimer" type="Timer" parent="EssentialUI/DeathTimerLabel" unique_id=50226370]
+[node name="WorldResetTimer" type="Timer" parent="Camera2D/EssentialUI/DeathTimerLabel" unique_id=50226370]
 wait_time = 3.0
 one_shot = true
 
-[node name="Night Sky" type="Sprite2D" parent="EssentialUI" unique_id=351959215]
+[node name="Night Sky" type="Sprite2D" parent="Camera2D/EssentialUI" unique_id=351959215]
 z_index = -1000
 material = ExtResource("7_tqhma")
 position = Vector2(-107.828125, 233.28711)
 scale = Vector2(2.3939834, 1.6807479)
 texture = ExtResource("8_e1nvq")
 
-[node name="CompletionScreen" type="Control" parent="EssentialUI" unique_id=1449684512]
+[node name="CompletionScreen" type="Control" parent="Camera2D/EssentialUI" unique_id=1449684512]
 visible = false
-z_index = 1
 anchors_preset = 0
 offset_left = -393.0
 offset_top = 106.0
 offset_right = 169.0
 offset_bottom = 323.0
+script = ExtResource("9_0g4rw")
+next_scene = ExtResource("10_kono7")
 
-[node name="ContinueButton" type="TextureButton" parent="EssentialUI/CompletionScreen" unique_id=397030707]
+[node name="ContinueButton" type="TextureButton" parent="Camera2D/EssentialUI/CompletionScreen" unique_id=397030707]
 layout_mode = 0
 offset_left = 85.0
 offset_top = 226.0
@@ -448,7 +441,7 @@ texture_hover = ExtResource("9_tqhma")
 texture_disabled = ExtResource("9_tqhma")
 texture_focused = ExtResource("9_tqhma")
 
-[node name="TextureRect" type="TextureRect" parent="EssentialUI/CompletionScreen" unique_id=1777744974]
+[node name="TextureRect" type="TextureRect" parent="Camera2D/EssentialUI/CompletionScreen" unique_id=1777744974]
 layout_mode = 0
 offset_left = 59.0
 offset_top = -160.99998
@@ -457,7 +450,7 @@ offset_bottom = -0.99998474
 scale = Vector2(2.5875742, 2.6528413)
 texture = ExtResource("10_mi0gr")
 
-[node name="BonusTimer" type="Label" parent="EssentialUI" unique_id=987432927]
+[node name="BonusTimer" type="Label" parent="Camera2D/EssentialUI" unique_id=987432927]
 layout_mode = 0
 offset_left = -116.0
 offset_top = 3.0
@@ -467,15 +460,26 @@ text = "Finish in under 45 seconds for a bonus.
 Time left: "
 script = ExtResource("11_e4iki")
 
-[node name="Timer" type="Timer" parent="EssentialUI/BonusTimer" unique_id=1163659848]
+[node name="Timer" type="Timer" parent="Camera2D/EssentialUI/BonusTimer" unique_id=1163659848]
 wait_time = 45.0
 one_shot = true
 autostart = true
 
-[connection signal="player_death" from="Player" to="EssentialUI/DeathTimerLabel" method="on_player_death"]
+[node name="RichTextLabel" type="RichTextLabel" parent="." unique_id=1151664668]
+offset_left = 441.0
+offset_top = 247.0
+offset_right = 1055.0
+offset_bottom = 349.0
+text = "Welcome to the lobby!
+Player 1, you use the WASD keys.
+Player 2, you use the arrow keys.
+Both of you, sit by the campfire to begin."
+
+[connection signal="player_death" from="Player" to="Camera2D/EssentialUI/DeathTimerLabel" method="on_player_death"]
+[connection signal="player_death" from="Player2" to="Camera2D/EssentialUI/DeathTimerLabel" method="on_player_death"]
 [connection signal="body_entered" from="Campfire" to="Campfire" method="_on_body_entered"]
 [connection signal="body_exited" from="Campfire" to="Campfire" method="_on_body_exited"]
-[connection signal="player_death" from="Player2" to="EssentialUI/DeathTimerLabel" method="on_player_death"]
-[connection signal="timeout" from="EssentialUI/DeathTimerLabel/WorldResetTimer" to="EssentialUI/DeathTimerLabel" method="_on_world_reset_timer_timeout"]
-[connection signal="timeout" from="EssentialUI/BonusTimer/Timer" to="Campfire" method="_on_bonus_timer_timeout"]
-[connection signal="timeout" from="EssentialUI/BonusTimer/Timer" to="EssentialUI/BonusTimer" method="_on_timer_timeout"]
+[connection signal="timeout" from="Camera2D/EssentialUI/DeathTimerLabel/WorldResetTimer" to="Camera2D/EssentialUI/DeathTimerLabel" method="_on_world_reset_timer_timeout"]
+[connection signal="pressed" from="Camera2D/EssentialUI/CompletionScreen/ContinueButton" to="Camera2D/EssentialUI/CompletionScreen" method="_on_continue_button_pressed"]
+[connection signal="timeout" from="Camera2D/EssentialUI/BonusTimer/Timer" to="Campfire" method="_on_bonus_timer_timeout"]
+[connection signal="timeout" from="Camera2D/EssentialUI/BonusTimer/Timer" to="Camera2D/EssentialUI/BonusTimer" method="_on_timer_timeout"]

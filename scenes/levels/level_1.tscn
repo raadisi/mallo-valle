@@ -1,0 +1,500 @@
+[gd_scene format=4 uid="uid://cgx6rf5aepgch"]
+
+[ext_resource type="Texture2D" uid="uid://c8ab5dg0wbltd" path="res://sprites/sprites/plainsprite.png" id="1_oc4kc"]
+[ext_resource type="Script" uid="uid://bxa4o5xbl611x" path="res://scripts/death_timer.gd" id="2_s8va5"]
+[ext_resource type="Shader" uid="uid://bdh3ly7q7u7mo" path="res://shaders/night_sky.gdshader" id="3_dnkej"]
+[ext_resource type="Script" uid="uid://dnx8xhstxxyje" path="res://scripts/continue_button.gd" id="4_qxy0u"]
+[ext_resource type="PackedScene" uid="uid://typs5jwesp2f" path="res://scenes/levels/level_2.tscn" id="5_dnkej"]
+[ext_resource type="Texture2D" uid="uid://dsw1yrr8mffxq" path="res://sprites/sprites/continue.png" id="5_excbq"]
+[ext_resource type="Texture2D" uid="uid://b8ivrncdvr4pg" path="res://sprites/sprites/endmenu_1star.png" id="6_iav0o"]
+[ext_resource type="Script" uid="uid://dku76w41llcny" path="res://scripts/bonus_timer.gd" id="7_dnkej"]
+[ext_resource type="PackedScene" uid="uid://byuake25qxqq2" path="res://scenes/prefabs/player.tscn" id="8_iav0o"]
+[ext_resource type="Texture2D" uid="uid://b8n3p2eed0rhg" path="res://sprites/sprites/tilesheet.png" id="9_dnkej"]
+[ext_resource type="PackedScene" uid="uid://cj81woh5s0odw" path="res://scenes/prefabs/campfire.tscn" id="10_mm8aj"]
+[ext_resource type="Script" uid="uid://bdg6m0c0xirp8" path="res://scripts/campfire.gd" id="11_wtwp4"]
+[ext_resource type="PackedScene" uid="uid://7a1rvwgw8tc1" path="res://scenes/prefabs/player2.tscn" id="12_iwr0g"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_l7pl7"]
+friction = 0.1
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_bahl2"]
+texture = ExtResource("9_dnkej")
+texture_region_size = Vector2i(32, 32)
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, -16, 16, 16, 16, 16, -16)
+1:0/0 = 0
+1:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-15, -15, -16, 16, 16, 16, 16, -16)
+2:0/0 = 0
+2:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, -16, 16, 16, 16, 16, -16)
+3:0/0 = 0
+3:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, -16, 16, 16, 16, 15, -15)
+4:0/0 = 0
+4:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-15, -15, -16, 16, 16, 16, 15, -15)
+5:0/0 = 0
+5:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-15, -15, -16, 16, 16, 16, 16, -16)
+6:0/0 = 0
+6:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, -16, 16, 16, 16, 16, -16)
+7:0/0 = 0
+7:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, -16, 16, 16, 16, 15, -15)
+8:0/0 = 0
+9:0/0 = 0
+9:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-12.5, -13.5, 11.5, -13.5, 14.5, 7, 5, 13.5, -4, 13.5, -14.5, 6)
+10:0/0 = 0
+10:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-9, -16, -14.5, -11.5, -14.5, 6, -3, 15, 16, 15.5, 16, -16)
+11:0/0 = 0
+11:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
+12:0/0 = 0
+12:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 10, -16, 14, -11.5, 12.5, 10, -16, 16)
+12:1/0 = 0
+12:1/0/physics_layer_1/polygon_0/points = PackedVector2Array(-5.3101482, 6.180666, 6.3547688, 6.180666, 7.9216976, 14.363518, -7.9216976, 14.363518)
+11:1/0 = 0
+11:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, 0, 11, 0.5, 12, 16, -16, 16)
+10:1/0 = 0
+10:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-11.5, 0.5, -12, 16, 16, 16, 16, 0)
+9:1/0 = 0
+8:1/0 = 0
+7:1/0 = 0
+7:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, -16, 16, 16, 16, 16, -16)
+6:1/0 = 0
+5:1/0 = 0
+5:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, -16, 16, 16, 16, 16, -16)
+4:1/0 = 0
+3:1/0 = 0
+3:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, -16, 16, 16, 16, 16, -16)
+2:1/0 = 0
+1:1/0 = 0
+1:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, -16, 16, 16, 16, 16, -16)
+0:1/0 = 0
+0:2/0 = 0
+1:2/0 = 0
+1:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, -16, 16, 16, 16, 16, -16)
+2:2/0 = 0
+2:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, -16, 16, 16, 16, 16, -16)
+3:2/0 = 0
+3:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, -16, 16, 16, 16, 16, -16)
+4:2/0 = 0
+5:2/0 = 0
+5:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, -16, 16, 16, 16, 16, -16)
+6:2/0 = 0
+6:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, -16, 16, 16, 16, 16, -16)
+7:2/0 = 0
+7:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, -16, 16, 16, 16, 16, -16)
+8:2/0 = 0
+9:2/0 = 0
+10:2/0 = 0
+10:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, 0, 16, 0, 16, 16, -16, 16)
+11:2/0 = 0
+11:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, 0, 16, 0, 16, 16, -16, 16)
+12:2/0 = 0
+12:2/0/physics_layer_1/polygon_0/points = PackedVector2Array(-11.229659, 6.180666, 13.144794, 5.6583557, 14.015312, 14.189415, -13.8412075, 14.015312)
+
+[sub_resource type="TileSet" id="TileSet_np2pn"]
+tile_size = Vector2i(32, 32)
+physics_layer_0/collision_layer = 1
+physics_layer_0/physics_material = SubResource("PhysicsMaterial_l7pl7")
+physics_layer_1/collision_layer = 1
+sources/0 = SubResource("TileSetAtlasSource_bahl2")
+
+[sub_resource type="Shader" id="Shader_lperp"]
+code = "/*
+Shader from Godot Shaders - the free shader library.
+godotshaders.com/shader/VHS-and-CRT-monitor-effect
+
+This shader is under CC0 license. Feel free to use, improve and 
+change this shader according to your needs and consider sharing 
+the modified result to godotshaders.com.
+*/
+
+shader_type canvas_item;
+
+//*** IMPORTANT! ***/ 
+// - If you are using this shader to affect the node it is applied to set 'overlay' to false (unchecked in the instepctor).
+// - If you are using this shader as an overlay, and want the shader to affect the nodes below in the Scene hierarchy,
+//   set 'overlay' to true (checked in the inspector).
+// On Mac there is potentially a bug causing this to not work properly. If that is the case and you want to use the shader as an overlay
+// change all \"overlay ? SCREEN_TEXTURE : TEXTURE\" to only \"SCREEN_TEXTURE\" on lines 129-140, and \"vec2 uv = overlay ? warp(SCREEN_UV) : warp(UV);\"
+// to \"vec2 uv = warp(SCREEN_UV);\" on line 98.
+uniform bool overlay = false;
+
+uniform sampler2D SCREEN_TEXTURE: hint_screen_texture, filter_linear_mipmap;
+
+uniform float scanlines_opacity : hint_range(0.0, 1.0) = 0.4;
+uniform float scanlines_width : hint_range(0.0, 0.5) = 0.25;
+uniform float grille_opacity : hint_range(0.0, 1.0) = 0.3;
+uniform vec2 resolution = vec2(640.0, 480.0); // Set the number of rows and columns the texture will be divided in. Scanlines and grille will make a square based on these values
+
+uniform bool pixelate = true; // Fill each square (\"pixel\") with a sampled color, creating a pixel look and a more accurate representation of how a CRT monitor would work.
+
+uniform bool roll = true;
+uniform float roll_speed = 8.0; // Positive values are down, negative are up
+uniform float roll_size : hint_range(0.0, 100.0) = 15.0;
+uniform float roll_variation : hint_range(0.1, 5.0) = 1.8; // This valie is not an exact science. You have to play around with the value to find a look you like. How this works is explained in the code below.
+uniform float distort_intensity : hint_range(0.0, 0.2) = 0.05; // The distortion created by the rolling effect.
+
+uniform float noise_opacity : hint_range(0.0, 1.0) = 0.1;
+uniform float noise_speed = 5.0; // There is a movement in the noise pattern that can be hard to see first. This sets the speed of that movement.
+
+uniform float static_noise_intensity : hint_range(0.0, 1.0) = 0.01;
+
+uniform float aberration : hint_range(-1.0, 1.0) = 0.001; // Chromatic aberration, a distortion on each color channel.
+uniform float brightness = 1.4; // When adding scanline gaps and grille the image can get very dark. Brightness tries to compensate for that.
+uniform bool discolor = true; // Add a discolor effect simulating a VHS
+
+uniform float warp_amount :hint_range(0.0, 5.0) = 1.0; // Warp the texture edges simulating the curved glass of a CRT monitor or old TV.
+uniform bool clip_warp = false;
+
+uniform float vignette_intensity = 0.4; // Size of the vignette, how far towards the middle it should go.
+uniform float vignette_opacity : hint_range(0.0, 1.0) = 0.5;
+
+// Used by the noise functin to generate a pseudo random value between 0.0 and 1.0
+vec2 random(vec2 uv){
+    uv = vec2( dot(uv, vec2(127.1,311.7) ),
+               dot(uv, vec2(269.5,183.3) ) );
+    return -1.0 + 2.0 * fract(sin(uv) * 43758.5453123);
+}
+
+// Generate a Perlin noise used by the distortion effects
+float noise(vec2 uv) {
+    vec2 uv_index = floor(uv);
+    vec2 uv_fract = fract(uv);
+
+    vec2 blur = smoothstep(0.0, 1.0, uv_fract);
+
+    return mix( mix( dot( random(uv_index + vec2(0.0,0.0) ), uv_fract - vec2(0.0,0.0) ),
+                     dot( random(uv_index + vec2(1.0,0.0) ), uv_fract - vec2(1.0,0.0) ), blur.x),
+                mix( dot( random(uv_index + vec2(0.0,1.0) ), uv_fract - vec2(0.0,1.0) ),
+                     dot( random(uv_index + vec2(1.0,1.0) ), uv_fract - vec2(1.0,1.0) ), blur.x), blur.y) * 0.5 + 0.5;
+}
+
+// Takes in the UV and warps the edges, creating the spherized effect
+vec2 warp(vec2 uv){
+	vec2 delta = uv - 0.5;
+	float delta2 = dot(delta.xy, delta.xy);
+	float delta4 = delta2 * delta2;
+	float delta_offset = delta4 * warp_amount;
+	
+	return uv + delta * delta_offset;
+}
+
+// Adds a black border to hide stretched pixel created by the warp effect
+float border (vec2 uv){
+	float radius = min(warp_amount, 0.08);
+	radius = max(min(min(abs(radius * 2.0), abs(1.0)), abs(1.0)), 1e-5);
+	vec2 abs_uv = abs(uv * 2.0 - 1.0) - vec2(1.0, 1.0) + radius;
+	float dist = length(max(vec2(0.0), abs_uv)) / radius;
+	float square = smoothstep(0.96, 1.0, dist);
+	return clamp(1.0 - square, 0.0, 1.0);
+}
+
+// Adds a vignette shadow to the edges of the image
+float vignette(vec2 uv){
+	uv *= 1.0 - uv.xy;
+	float vignette = uv.x * uv.y * 15.0;
+	return pow(vignette, vignette_intensity * vignette_opacity);
+}
+
+void fragment()
+{
+	vec2 uv = overlay ? warp(SCREEN_UV) : warp(UV); // Warp the uv. uv will be used in most cases instead of UV to keep the warping
+	vec2 text_uv = uv;
+	vec2 roll_uv = vec2(0.0);
+	float time = roll ? TIME : 0.0;
+	
+
+	// Pixelate the texture based on the given resolution.
+	if (pixelate)
+	{
+		text_uv = ceil(uv * resolution) / resolution;
+	}
+	
+	// Create the rolling effect. We need roll_line a bit later to make the noise effect.
+	// That is why this runs if roll is true OR noise_opacity is over 0.
+	float roll_line = 0.0;
+	if (roll || noise_opacity > 0.0)
+	{
+		// Create the areas/lines where the texture will be distorted.
+		roll_line = smoothstep(0.3, 0.9, sin(uv.y * roll_size - (time * roll_speed) ) );
+		// Create more lines of a different size and apply to the first set of lines. This creates a bit of variation.
+		roll_line *= roll_line * smoothstep(0.3, 0.9, sin(uv.y * roll_size * roll_variation - (time * roll_speed * roll_variation) ) );
+		// Distort the UV where where the lines are
+		roll_uv = vec2(( roll_line * distort_intensity * (1.-UV.x)), 0.0);
+	}
+	
+	vec4 text;
+	if (roll)
+	{
+		// If roll is true distort the texture with roll_uv. The texture is split up into RGB to 
+		// make some chromatic aberration. We apply the aberration to the red and green channels accorging to the aberration parameter
+		// and intensify it a bit in the roll distortion.
+		text.r = texture(SCREEN_TEXTURE, text_uv + roll_uv * 0.8 + vec2(aberration, 0.0) * .1).r;
+		text.g = texture(SCREEN_TEXTURE, text_uv + roll_uv * 1.2 - vec2(aberration, 0.0) * .1 ).g;
+		text.b = texture(SCREEN_TEXTURE, text_uv + roll_uv).b;
+		text.a = 1.0;
+	}
+	else
+	{
+		// If roll is false only apply the aberration without any distorion. The aberration values are very small so the .1 is only 
+		// to make the slider in the Inspector less sensitive.
+		text.r = texture(SCREEN_TEXTURE, text_uv + vec2(aberration, 0.0) * .1).r;
+		text.g = texture(SCREEN_TEXTURE, text_uv - vec2(aberration, 0.0) * .1).g;
+		text.b = texture(SCREEN_TEXTURE, text_uv).b;
+		text.a = 1.0;
+	}
+	
+	float r = text.r;
+	float g = text.g;
+	float b = text.b;
+	
+	uv = warp(UV);
+	
+	// CRT monitors don't have pixels but groups of red, green and blue dots or lines, called grille. We isolate the texture's color channels 
+	// and divide it up in 3 offsetted lines to show the red, green and blue colors next to each other, with a small black gap between.
+	if (grille_opacity > 0.0){
+		
+		float g_r = smoothstep(0.85, 0.95, abs(sin(uv.x * (resolution.x * 3.14159265))));
+		r = mix(r, r * g_r, grille_opacity);
+		
+		float g_g = smoothstep(0.85, 0.95, abs(sin(1.05 + uv.x * (resolution.x * 3.14159265))));
+		g = mix(g, g * g_g, grille_opacity);
+		
+		float b_b = smoothstep(0.85, 0.95, abs(sin(2.1 + uv.x * (resolution.x * 3.14159265))));
+		b = mix(b, b * b_b, grille_opacity);
+		
+	}
+	
+	// Apply the grille to the texture's color channels and apply Brightness. Since the grille and the scanlines (below) make the image very dark you
+	// can compensate by increasing the brightness.
+	text.r = clamp(r * brightness, 0.0, 1.0);
+	text.g = clamp(g * brightness, 0.0, 1.0);
+	text.b = clamp(b * brightness, 0.0, 1.0);
+	
+	// Scanlines are the horizontal lines that make up the image on a CRT monitor. 
+	// Here we are actual setting the black gap between each line, which I guess is not the right definition of the word, but you get the idea  
+	float scanlines = 0.5;
+	if (scanlines_opacity > 0.0)
+	{
+		// Same technique as above, create lines with sine and applying it to the texture. Smoothstep to allow setting the line size.
+		scanlines = smoothstep(scanlines_width, scanlines_width + 0.5, abs(sin(uv.y * (resolution.y * 3.14159265))));
+		text.rgb = mix(text.rgb, text.rgb * vec3(scanlines), scanlines_opacity);
+	}
+	
+	// Apply the banded noise.
+	if (noise_opacity > 0.0)
+	{
+		// Generate a noise pattern that is very stretched horizontally, and animate it with noise_speed
+		float noise = smoothstep(0.4, 0.5, noise(uv * vec2(2.0, 200.0) + vec2(10.0, (TIME * (noise_speed))) ) );
+		
+		// We use roll_line (set above) to define how big the noise should be vertically (multiplying cuts off all black parts).
+		// We also add in some basic noise with random() to break up the noise pattern above. The noise is sized according to 
+		// the resolution value set in the inspector. If you don't like this look you can 
+		// change \"ceil(uv * resolution) / resolution\" to only \"uv\" to make it less pixelated. Or multiply resolution with som value
+		// greater than 1.0 to make them smaller.
+		roll_line *= noise * scanlines * clamp(random((ceil(uv * resolution) / resolution) + vec2(TIME * 0.8, 0.0)).x + 0.8, 0.0, 1.0);
+		// Add it to the texture based on noise_opacity
+		text.rgb = clamp(mix(text.rgb, text.rgb + roll_line, noise_opacity), vec3(0.0), vec3(1.0));
+	}
+	
+	// Apply static noise by generating it over the whole screen in the same way as above
+	if (static_noise_intensity > 0.0)
+	{
+		text.rgb += clamp(random((ceil(uv * resolution) / resolution) + fract(TIME)).x, 0.0, 1.0) * static_noise_intensity;
+	}
+	
+	// Apply a black border to hide imperfections caused by the warping.
+	// Also apply the vignette
+	text.rgb *= border(uv);
+	text.rgb *= vignette(uv);
+	// Hides the black border and make that area transparent. Good if you want to add the the texture on top an image of a TV or monitor.
+	if (clip_warp)
+	{
+		text.a = border(uv);
+	}
+	
+	// Apply discoloration to get a VHS look (lower saturation and higher contrast)
+	// You can play with the values below or expose them in the Inspector.
+	float saturation = 0.5;
+	float contrast = 1.2;
+	if (discolor)
+	{
+		// Saturation
+		vec3 greyscale = vec3(text.r + text.g + text.b) / 3.;
+		text.rgb = mix(text.rgb, greyscale, saturation);
+		
+		// Contrast
+		float midpoint = pow(0.5, 2.2);
+		text.rgb = (text.rgb - vec3(midpoint)) * contrast + midpoint;
+	}
+	
+	COLOR = text;
+}"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_mm8aj"]
+shader = SubResource("Shader_lperp")
+shader_parameter/overlay = true
+shader_parameter/scanlines_opacity = 0.0
+shader_parameter/scanlines_width = 0.0400000019
+shader_parameter/grille_opacity = 0.23600001121
+shader_parameter/resolution = Vector2(2000, 480)
+shader_parameter/pixelate = true
+shader_parameter/roll = true
+shader_parameter/roll_speed = 8.0
+shader_parameter/roll_size = 4.60400021869
+shader_parameter/roll_variation = 0.41500001645262
+shader_parameter/distort_intensity = 0.0170000008075
+shader_parameter/noise_opacity = 0.1
+shader_parameter/noise_speed = 5.0
+shader_parameter/static_noise_intensity = 0.01
+shader_parameter/aberration = 4.7499999933364734e-08
+shader_parameter/brightness = 1.0
+shader_parameter/discolor = false
+shader_parameter/warp_amount = 0.33200001577
+shader_parameter/clip_warp = false
+shader_parameter/vignette_intensity = 0.4
+shader_parameter/vignette_opacity = 0.418000019855
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_nyygj"]
+shader = ExtResource("3_dnkej")
+shader_parameter/hour = 18.8290008943775
+shader_parameter/horizon_y = 0.93100004189343
+shader_parameter/night_top = Color(0.03, 0.05, 0.13, 1)
+shader_parameter/night_horizon = Color(0.17, 0.2, 0.36, 1)
+shader_parameter/dawn_top = Color(0.25, 0.3, 0.55, 1)
+shader_parameter/dawn_horizon = Color(1, 0.72, 0.55, 1)
+shader_parameter/day_top = Color(0.3, 0.53, 0.86, 1)
+shader_parameter/day_horizon = Color(0.84, 0.91, 0.94, 1)
+shader_parameter/dusk_top = Color(0.22, 0.2, 0.44, 1)
+shader_parameter/dusk_horizon = Color(0.98, 0.58, 0.4, 1)
+shader_parameter/sun_color = Color(1, 0.96, 0.82, 1)
+shader_parameter/sun_size = 0.05
+shader_parameter/moon_color = Color(0.92, 0.94, 1, 1)
+shader_parameter/moon_size = 0.0
+shader_parameter/moon_phase = 0.55
+shader_parameter/glow = 0.0
+shader_parameter/arc_height = 1.0
+shader_parameter/star_density = 0.17200000817
+shader_parameter/twinkle = 1.0
+shader_parameter/clouds = 1.0
+shader_parameter/cloud_speed = 0.00100000330737999
+shader_parameter/cloud_scale = 0.30000001192093
+
+[node name="Level1" type="Node2D" unique_id=1130961233]
+
+[node name="Player" parent="." unique_id=1410146097 instance=ExtResource("8_iav0o")]
+position = Vector2(429.00006, 552)
+
+[node name="Player2" parent="." unique_id=796839159 instance=ExtResource("12_iwr0g")]
+position = Vector2(368, 552)
+
+[node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=1787464003]
+scale = Vector2(1.5, 1.5)
+tile_map_data = PackedByteArray("AAAHAAwAAAABAAAAAAAHAA0AAAABAAEAAAAIAAwAAAACAAAAAAAIAA0AAAACAAEAAAAJAAwAAAADAAAAAAAJAA0AAAADAAEAAAAIAA8AAAACAAIAAAAJAA8AAAADAAIAAAAJAA4AAAADAAEAAAAHAA4AAAABAAEAAAAHAA8AAAABAAIAAAAIAA4AAAACAAEAAAALAA0AAAAAAAAAAAAOAA4AAAAAAAAAAAAQAA0AAAAAAAAAAAASAAsAAAAAAAAAAAAVAAwAAAAAAAAAAAAYAAsAAAABAAAAAAAZAAsAAAACAAAAAAAaAAsAAAADAAAAAAAZAAwAAAACAAEAAAAZAA0AAAACAAEAAAAZAA4AAAACAAEAAAAZAA8AAAACAAEAAAAYAAwAAAABAAEAAAAYAA0AAAABAAEAAAAYAA4AAAABAAEAAAAYAA8AAAABAAEAAAAGAA8AAAAIAAEAAAAGABAAAAAIAAIAAAAGAA4AAAAIAAEAAAAGAA0AAAAIAAEAAAAGAAwAAAAIAAEAAAAGAAsAAAAIAAEAAAAGAAoAAAAIAAAAAAAOAA0AAAAIAAAAAAASAAoAAAAIAAAAAAANAA8AAAAIAAEAAAANAA4AAAAIAAEAAAANAA0AAAAIAAEAAAANAAwAAAAIAAEAAAANAAsAAAAIAAEAAAANAAoAAAAIAAEAAAAUAA8AAAAIAAEAAAAUAA4AAAAIAAEAAAAMAA8AAAAIAAEAAAAMAA4AAAAIAAAAAAAUAA0AAAAIAAAAAAANAAkAAAAIAAAAAAATAA8AAAAIAAEAAAATAAgAAAAIAAEAAAATAAkAAAAIAAEAAAATAAoAAAAIAAEAAAATAAsAAAAIAAEAAAATAAwAAAAIAAEAAAATAA0AAAAIAAEAAAATAA4AAAAIAAEAAAATAAcAAAAIAAAAAAAKAAQAAAAKAAAAAAALAAQAAAALAAAAAAAMAAQAAAAMAAAAAAAGAAUAAAALAAAAAAAHAAUAAAAMAAAAAAAFAAUAAAAKAAAAAAAYAAYAAAAKAAAAAAAZAAYAAAALAAAAAAAaAAYAAAAMAAAAAAATAAQAAAAKAAAAAAAUAAQAAAALAAAAAAAVAAQAAAAMAAAAAAA=")
+tile_set = SubResource("TileSet_np2pn")
+y_sort_origin = 1
+
+[node name="Campfire" parent="." unique_id=1785593117 instance=ExtResource("10_mm8aj")]
+z_index = -2
+position = Vector2(1219, 489)
+script = ExtResource("11_wtwp4")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1541431426]
+position = Vector2(769, 476)
+zoom = Vector2(1.2, 1.2)
+
+[node name="EssentialUI" type="Control" parent="Camera2D" unique_id=287248482]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 115.0
+offset_top = -227.0
+offset_right = 155.0
+offset_bottom = -187.0
+
+[node name="CRT Filter" type="Sprite2D" parent="Camera2D/EssentialUI" unique_id=467584067]
+z_index = 10
+material = SubResource("ShaderMaterial_mm8aj")
+position = Vector2(-114.5, 226.5)
+scale = Vector2(2.225, 1.4)
+texture = ExtResource("1_oc4kc")
+
+[node name="DeathTimerLabel" type="RichTextLabel" parent="Camera2D/EssentialUI" unique_id=1569341940]
+visible = false
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = 17.0
+offset_top = 32.0
+offset_right = 317.0
+offset_bottom = 87.0
+grow_horizontal = 2
+text = "A Player has died!
+They have 20 seconds left"
+fit_content = true
+scroll_active = false
+script = ExtResource("2_s8va5")
+
+[node name="WorldResetTimer" type="Timer" parent="Camera2D/EssentialUI/DeathTimerLabel" unique_id=106158650]
+wait_time = 3.0
+one_shot = true
+
+[node name="Night Sky" type="Sprite2D" parent="Camera2D/EssentialUI" unique_id=1653660817]
+z_index = -1000
+material = SubResource("ShaderMaterial_nyygj")
+position = Vector2(-107.828125, 233.28711)
+scale = Vector2(2.3939834, 1.6807479)
+texture = ExtResource("1_oc4kc")
+
+[node name="CompletionScreen" type="Control" parent="Camera2D/EssentialUI" unique_id=1573034591]
+visible = false
+z_index = 1
+anchors_preset = 0
+offset_left = -393.0
+offset_top = 106.0
+offset_right = 169.0
+offset_bottom = 323.0
+script = ExtResource("4_qxy0u")
+next_scene = ExtResource("5_dnkej")
+
+[node name="ContinueButton" type="TextureButton" parent="Camera2D/EssentialUI/CompletionScreen" unique_id=1242074942]
+layout_mode = 0
+offset_left = 85.0
+offset_top = 226.0
+offset_right = 245.0
+offset_bottom = 290.0
+scale = Vector2(2.1277807, 2.2781942)
+texture_normal = ExtResource("5_excbq")
+texture_pressed = ExtResource("5_excbq")
+texture_hover = ExtResource("5_excbq")
+texture_disabled = ExtResource("5_excbq")
+texture_focused = ExtResource("5_excbq")
+
+[node name="TextureRect" type="TextureRect" parent="Camera2D/EssentialUI/CompletionScreen" unique_id=303015702]
+layout_mode = 0
+offset_left = 59.0
+offset_top = -160.99998
+offset_right = 219.0
+offset_bottom = -0.99998474
+scale = Vector2(2.5875742, 2.6528413)
+texture = ExtResource("6_iav0o")
+
+[node name="BonusTimer" type="Label" parent="Camera2D/EssentialUI" unique_id=1390052438]
+layout_mode = 0
+offset_left = -116.0
+offset_top = 3.0
+offset_right = 266.0
+offset_bottom = 26.0
+text = "Finish in under 45 seconds for a bonus. 
+Time left: "
+script = ExtResource("7_dnkej")
+
+[node name="Timer" type="Timer" parent="Camera2D/EssentialUI/BonusTimer" unique_id=245277599]
+wait_time = 45.0
+one_shot = true
+autostart = true
+
+[connection signal="player_death" from="Player" to="Camera2D/EssentialUI/DeathTimerLabel" method="on_player_death"]
+[connection signal="player_death" from="Player2" to="Camera2D/EssentialUI/DeathTimerLabel" method="on_player_death"]
+[connection signal="body_entered" from="Campfire" to="Campfire" method="_on_body_entered"]
+[connection signal="body_exited" from="Campfire" to="Campfire" method="_on_body_exited"]
+[connection signal="timeout" from="Camera2D/EssentialUI/DeathTimerLabel/WorldResetTimer" to="Camera2D/EssentialUI/DeathTimerLabel" method="_on_world_reset_timer_timeout"]
+[connection signal="pressed" from="Camera2D/EssentialUI/CompletionScreen/ContinueButton" to="Camera2D/EssentialUI/CompletionScreen" method="_on_continue_button_pressed"]
+[connection signal="timeout" from="Camera2D/EssentialUI/BonusTimer/Timer" to="Camera2D/EssentialUI/BonusTimer" method="_on_timer_timeout"]

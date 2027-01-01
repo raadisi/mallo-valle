@@ -1,6 +1,8 @@
 [gd_scene format=3 uid="uid://cj81woh5s0odw"]
 
 [ext_resource type="Texture2D" uid="uid://1y74ff88ys65" path="res://sprites/sprites/campfire-Sheet.png" id="1_06law"]
+[ext_resource type="Texture2D" uid="uid://dtyxa6mnjsgjp" path="res://sprites/sprites/mallo2jump.png" id="2_7s2qi"]
+[ext_resource type="Texture2D" uid="uid://c8ab5dg0wbltd" path="res://sprites/sprites/plainsprite.png" id="2_t12ja"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_t12ja"]
 atlas = ExtResource("1_06law")
@@ -45,3 +47,72 @@ frame_progress = 0.6491961
 [node name="Area2D" type="CollisionShape2D" parent="." unique_id=947453969]
 position = Vector2(-1, 2)
 shape = SubResource("RectangleShape2D_riqys")
+
+[node name="PointLight2D7" type="PointLight2D" parent="." unique_id=1739119664]
+z_index = -5
+position = Vector2(-2.999998, 3.0000005)
+rotation = -3.1344833
+scale = Vector2(18.859648, 17.603912)
+energy = 0.05
+texture = ExtResource("2_7s2qi")
+texture_scale = 0.2
+
+[node name="PointLight2D" type="PointLight2D" parent="." unique_id=1032249213]
+z_index = -5
+position = Vector2(14, 10)
+rotation = 0.0004403647
+scale = Vector2(18.859648, 17.603912)
+color = Color(0.827451, 0.827451, 0.4862745, 1)
+energy = 0.1
+texture = ExtResource("2_t12ja")
+texture_scale = 0.01
+
+[node name="PointLight2D2" type="PointLight2D" parent="." unique_id=407867181]
+z_index = -5
+position = Vector2(-15.999999, 13.999999)
+rotation = 0.0004403647
+scale = Vector2(18.859648, 17.603912)
+color = Color(0.827451, 0.827451, 0.4862745, 1)
+energy = 0.1
+texture = ExtResource("2_t12ja")
+texture_scale = 0.01
+
+[node name="PointLight2D3" type="PointLight2D" parent="." unique_id=1449125598]
+z_index = -5
+position = Vector2(15, -14)
+rotation = 0.0004403647
+scale = Vector2(18.859648, 17.603912)
+color = Color(0.827451, 0.827451, 0.4862745, 1)
+energy = 0.1
+texture = ExtResource("2_t12ja")
+texture_scale = 0.01
+
+[node name="PointLight2D4" type="PointLight2D" parent="." unique_id=900747248]
+z_index = -5
+position = Vector2(-15.000001, -14)
+rotation = 0.0004403647
+scale = Vector2(18.859648, 17.603912)
+color = Color(0.827451, 0.827451, 0.4862745, 1)
+energy = 0.1
+texture = ExtResource("2_t12ja")
+texture_scale = 0.01
+
+[node name="PointLight2D6" type="PointLight2D" parent="." unique_id=1596673307]
+z_index = -5
+position = Vector2(-1.0000019, -29.999998)
+rotation = 0.0004403647
+scale = Vector2(18.859648, 17.603912)
+color = Color(0.827451, 0.827451, 0.4862745, 1)
+energy = 0.1
+texture = ExtResource("2_t12ja")
+texture_scale = 0.01
+
+[node name="PointLight2D5" type="PointLight2D" parent="." unique_id=1942318901]
+z_index = -5
+position = Vector2(-0.9999981, -20.999994)
+rotation = 0.0004403647
+scale = Vector2(18.859648, 17.603912)
+color = Color(0.827451, 0.827451, 0.4862745, 1)
+energy = 0.1
+texture = ExtResource("2_t12ja")
+texture_scale = 0.01
